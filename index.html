@@ -1,1615 +1,348 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DSEVORA — Learn Skills. Build Your Future.</title>
-<style>
-  :root {
-    --bg: #f4fbf6;
-    --card: #ffffff;
-    --primary: #16a34a;
-    --primary-bright: #22c55e;
-    --primary-dark: #15803d;
-    --primary-soft: #dcfce7;
-    --primary-tint: #ecfdf5;
-    --text: #0f291e;
-    --muted: #4b6358;
-    --border: #cde8d6;
-    --danger: #dc2626;
-    --warning: #d97706;
-    --info: #0284c7;
-    --radius: 16px;
-    --radius-sm: 10px;
-    --shadow: 0 10px 28px rgba(22, 163, 74, 0.08);
-    --shadow-lg: 0 20px 44px rgba(21, 128, 61, 0.14);
-    --transition: all 0.22s ease;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSEVORA Cloud Storage - 1 TB Full + 500 GB Expansion</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-  body {
-    background: linear-gradient(180deg, var(--bg) 0%, #ffffff 45%, var(--primary-tint) 100%);
-    color: var(--text);
-    line-height: 1.6;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-  a { color: inherit; text-decoration: none; }
-  button, input, select, textarea { font-family: inherit; font-size: 0.95rem; }
-  button { cursor: pointer; border: none; background: none; transition: var(--transition); }
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
 
-  .container { width: 100%; max-width: 1260px; margin: 0 auto; padding: 0 1.25rem; }
-  .hidden { display: none !important; }
-  .flex { display: flex; }
-  .flex-col { flex-direction: column; }
-  .items-center { align-items: center; }
-  .justify-between { justify-content: space-between; }
-  .justify-center { justify-content: center; }
-  .flex-wrap { flex-wrap: wrap; }
-  .gap-1 { gap: 0.5rem; }
-  .gap-2 { gap: 1rem; }
-  .gap-3 { gap: 1.5rem; }
-  .text-center { text-align: center; }
-  .mt-1 { margin-top: 0.5rem; }
-  .mt-2 { margin-top: 1rem; }
-  .mt-3 { margin-top: 1.5rem; }
-  .mt-4 { margin-top: 2.5rem; }
-  .mb-1 { margin-bottom: 0.5rem; }
-  .mb-2 { margin-bottom: 1rem; }
-  .mb-3 { margin-bottom: 1.5rem; }
-  .mb-4 { margin-bottom: 2.5rem; }
-  .w-full { width: 100%; }
+    header {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #334155;
+      margin-bottom: 30px;
+    }
 
-  .grid { display: grid; gap: 1.35rem; }
-  .grid-2 { grid-template-columns: repeat(2, 1fr); }
-  .grid-3 { grid-template-columns: repeat(3, 1fr); }
-  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .logo {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #38bdf8;
+    }
 
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
-    padding: 0.68rem 1.3rem; border-radius: 999px; font-weight: 600; font-size: 0.92rem;
-    white-space: nowrap;
-  }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--primary-bright) 0%, var(--primary-dark) 100%);
-    color: #fff; box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28);
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(21, 128, 61, 0.36); }
-  .btn-outline { background: var(--card); color: var(--primary-dark); border: 1.5px solid var(--primary); }
-  .btn-outline:hover { background: var(--primary-tint); }
-  .btn-soft { background: var(--primary-soft); color: var(--primary-dark); }
-  .btn-soft:hover { background: #bbf7d0; }
-  .btn-danger { background: #fee2e2; color: var(--danger); }
-  .btn-danger:hover { background: #fecaca; }
-  .btn-sm { padding: 0.42rem 0.85rem; font-size: 0.84rem; }
+    .status-badge {
+      background: rgba(239, 68, 68, 0.18);
+      color: #f87171;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #ef4444;
+    }
 
-  .badge {
-    display: inline-flex; align-items: center; gap: 0.3rem;
-    padding: 0.24rem 0.72rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-    background: var(--primary-soft); color: var(--primary-dark);
-  }
-  .badge-warn { background: #fef3c7; color: #92400e; }
-  .badge-info { background: #e0f2fe; color: #075985; }
-  .badge-danger { background: #fee2e2; color: #991b1b; }
-  .badge-gray { background: #eef6f0; color: var(--muted); }
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
 
-  .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 1.45rem; box-shadow: var(--shadow); transition: var(--transition);
-  }
-  .card:hover { border-color: var(--primary-bright); box-shadow: var(--shadow-lg); }
+    @media (min-width: 820px) {
+      .container {
+        grid-template-columns: 1.45fr 1fr;
+      }
+    }
 
-  .navbar {
-    position: sticky; top: 0; z-index: 120;
-    background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 74px; gap: 0.75rem; flex-wrap: wrap; padding: 0.4rem 0; }
-  .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; }
-  .brand span { background: linear-gradient(135deg, var(--primary-dark), var(--primary-bright)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .brand-logo { width: 40px; height: 40px; border-radius: 11px; object-fit: cover; border: 1px solid var(--border); background: #fff; flex-shrink: 0; }
-  .nav-links { display: flex; align-items: center; gap: 0.2rem; flex-wrap: wrap; }
-  .nav-link { padding: 0.42rem 0.68rem; border-radius: 999px; font-size: 0.88rem; font-weight: 500; color: var(--muted); }
-  .nav-link:hover, .nav-link.active { background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; }
-  .nav-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
-  .hamburger { display: none; padding: 0.5rem; border-radius: 10px; background: var(--primary-soft); color: var(--primary-dark); }
-  .mobile-menu { display: none; flex-direction: column; gap: 0.35rem; padding: 0.85rem 1.25rem 1.35rem; background: var(--card); border-bottom: 1px solid var(--border); }
-  .mobile-menu.open { display: flex; }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
 
-  section { padding: 3.5rem 0; }
-  .section-header { text-align: center; max-width: 740px; margin: 0 auto 2.25rem; }
-  .section-header h2 { font-size: clamp(1.75rem, 3vw, 2.45rem); margin: 0.55rem 0; line-height: 1.18; }
-  .section-header p { color: var(--muted); font-size: 1.02rem; }
+    .card h2 {
+      font-size: 20px;
+      margin-bottom: 14px;
+      color: #e2e8f0;
+    }
 
-  .hero {
-    padding: 3.8rem 0 4.2rem;
-    background: radial-gradient(circle at top right, #bbf7d0 0%, var(--bg) 48%, #ffffff 100%);
-    border-bottom: 1px solid var(--border);
-  }
-  .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2.25rem; align-items: center; }
-  .hero h1 { font-size: clamp(2.15rem, 4.4vw, 3.45rem); line-height: 1.12; margin: 0.9rem 0 1.15rem; letter-spacing: -0.025em; }
-  .hero h1 .hl { background: linear-gradient(135deg, var(--primary-dark), var(--primary-bright)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .hero p { color: var(--muted); font-size: 1.08rem; max-width: 580px; margin-bottom: 1.75rem; }
+    .storage-big {
+      font-size: 46px;
+      font-weight: 800;
+      color: #f87171;
+      margin: 8px 0;
+    }
 
-  .founder-card { display: flex; flex-direction: column; gap: 0.85rem; }
-  .founder-photo-wrap {
-    width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden;
-    border: 1px solid var(--border); background: var(--primary-tint);
-  }
-  .founder-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .founder-list { list-style: none; display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.88rem; color: var(--text); }
-  .founder-list li::before { content: "• "; color: var(--primary-dark); font-weight: 800; }
-  .founder-vision {
-    background: var(--primary-tint); border-left: 3px solid var(--primary);
-    border-radius: 10px; padding: 0.8rem 0.95rem; font-size: 0.89rem;
-  }
+    .storage-sub {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
 
-  .pkg-card { display: flex; flex-direction: column; }
-  .pkg-card.featured { border: 2px solid var(--primary); box-shadow: var(--shadow-lg); }
-  .pkg-price { font-size: 2.15rem; font-weight: 800; color: var(--primary-dark); margin: 0.65rem 0; }
-  .pkg-banner-wrap {
-    width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden;
-    border: 1px solid var(--border); background: var(--primary-tint); margin-top: 0.45rem;
-  }
-  .pkg-banner { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .pkg-list { list-style: none; margin: 0.9rem 0 1.1rem; flex: 1; }
-  .pkg-list li { display: flex; gap: 0.45rem; padding: 0.25rem 0; font-size: 0.9rem; color: var(--text); }
+    .progress-bar-bg {
+      width: 100%;
+      height: 15px;
+      background: #0f172a;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      border: 1px solid #334155;
+    }
 
-  .cat-pill {
-    padding: 0.42rem 0.9rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
-    background: var(--card); border: 1px solid var(--border); color: var(--muted);
-  }
-  .cat-pill.active, .cat-pill:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .progress-bar-fill-full {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      border-radius: 10px;
+    }
 
-  .stat-card {
-    background: linear-gradient(135deg, #ffffff 0%, var(--primary-tint) 100%);
-    border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; text-align: center;
-  }
-  .stat-val { font-size: 2rem; font-weight: 800; color: var(--primary-dark); line-height: 1.1; }
-  .stat-lbl { font-size: 0.86rem; color: var(--muted); margin-top: 0.3rem; font-weight: 600; }
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 22px;
+    }
 
-  .form-group { margin-bottom: 0.9rem; }
-  .form-label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 0.3rem; color: var(--text); }
-  .form-control {
-    width: 100%; padding: 0.65rem 0.9rem; border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm); background: #fff; color: var(--text); outline: none;
-  }
-  .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.16); }
-  textarea.form-control { min-height: 88px; resize: vertical; }
+    .alert-box {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      padding: 12px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      margin-bottom: 20px;
+    }
 
-  .qr-placeholder {
-    width: 220px; height: 220px; margin: 0.5rem auto 0;
-    border: 2px dashed var(--primary); border-radius: 16px;
-    background: var(--primary-tint); color: var(--muted);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 1rem; font-size: 0.86rem;
-  }
-  .qr-placeholder img { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; }
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
 
-  .progress-track { width: 100%; height: 10px; background: var(--primary-soft); border-radius: 999px; overflow: hidden; }
-  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary-bright), var(--primary-dark)); transition: width 0.35s ease; }
+    .detail-box {
+      background: #0f172a;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+    }
 
-  .dash-grid { display: grid; grid-template-columns: 260px 1fr; gap: 1.5rem; align-items: start; padding: 2rem 0 4rem; }
-  .sidebar { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem; position: sticky; top: 90px; }
-  .side-btn {
-    width: 100%; display: flex; align-items: center; gap: 0.5rem; padding: 0.65rem 0.9rem;
-    border-radius: 10px; font-size: 0.9rem; font-weight: 500; color: var(--muted); text-align: left; margin-bottom: 0.2rem;
-  }
-  .side-btn:hover { background: var(--primary-tint); color: var(--primary-dark); }
-  .side-btn.active { background: linear-gradient(135deg, var(--primary-bright), var(--primary-dark)); color: #fff; font-weight: 700; }
+    .detail-label {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
 
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-  th, td { padding: 0.78rem 0.85rem; text-align: left; border-bottom: 1px solid var(--border); }
-  th { background: var(--primary-tint); color: var(--primary-dark); font-weight: 700; white-space: nowrap; }
+    .detail-value {
+      font-size: 15px;
+      font-weight: 600;
+      color: #f8fafc;
+    }
 
-  .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 0.65rem; overflow: hidden; }
-  .faq-q { width: 100%; padding: 0.95rem 1.2rem; display: flex; justify-content: space-between; align-items: center; font-weight: 600; text-align: left; }
-  .faq-a { padding: 0 1.2rem 0.95rem; color: var(--muted); display: none; }
-  .faq-item.open .faq-a { display: block; }
+    .addon-card {
+      background: #0f172a;
+      border: 1px solid #38bdf8;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
 
-  .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 41, 30, 0.55); backdrop-filter: blur(4px);
-    z-index: 250; display: flex; align-items: center; justify-content: center; padding: 1rem;
-  }
-  .modal {
-    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
-    width: 100%; max-width: 640px; max-height: 92vh; overflow-y: auto; padding: 1.65rem;
-    position: relative; box-shadow: var(--shadow-lg);
-  }
-  .modal-close {
-    position: absolute; top: 1rem; right: 1rem; width: 34px; height: 34px; border-radius: 50%;
-    background: var(--primary-tint); color: var(--primary-dark); font-size: 1.25rem;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .toast-wrap { position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 400; display: flex; flex-direction: column; gap: 0.5rem; }
-  .toast {
-    background: var(--text); color: #fff; padding: 0.8rem 1.15rem; border-radius: 12px;
-    border-left: 4px solid var(--primary-bright); font-size: 0.88rem; max-width: 350px; box-shadow: var(--shadow-lg);
-  }
-  .toast.error { border-left-color: var(--danger); }
-  .toast.warn { border-left-color: var(--warning); }
+    .addon-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
 
-  .cert-box {
-    background: linear-gradient(135deg, #ffffff 0%, var(--primary-tint) 100%);
-    border: 7px double var(--primary-dark); border-radius: 14px; padding: 2rem; text-align: center;
-  }
+    .addon-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
 
-  footer { background: var(--card); border-top: 2px solid var(--border); padding: 3rem 0 1.8rem; margin-top: 2rem; }
-  .footer-copy { border-top: 1px solid var(--border); margin-top: 2rem; padding-top: 1.25rem; font-size: 0.84rem; color: var(--muted); text-align: center; }
+    .addon-tag {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
 
-  @media (max-width: 1024px) {
-    .grid-4 { grid-template-columns: repeat(2, 1fr); }
-    .hero-grid, .dash-grid { grid-template-columns: 1fr; }
-    .sidebar { position: static; }
-  }
-  @media (max-width: 860px) {
-    .nav-links, .nav-actions { display: none; }
-    .hamburger { display: inline-flex; }
-    .grid-3, .grid-2 { grid-template-columns: 1fr; }
-  }
-  @media print {
-    .navbar, footer, .modal-close, .no-print { display: none !important; }
-    .modal-backdrop { position: static; background: none; padding: 0; }
-    .modal { box-shadow: none; border: none; max-width: 100%; }
-  }
-</style>
+    .addon-meta {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      padding: 8px 0;
+      border-bottom: 1px solid #1e293b;
+      color: #cbd5e1;
+    }
+
+    .summary-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .btn {
+      margin-top: 16px;
+      width: 100%;
+      padding: 13px;
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: #0ea5e9;
+    }
+
+    .btn-success {
+      background: #22c55e;
+      color: #052e16;
+    }
+
+    .btn-success:hover {
+      background: #16a34a;
+    }
+
+    .receipt-box {
+      display: none;
+      margin-top: 14px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid #22c55e;
+      color: #86efac;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    footer {
+      margin-top: 36px;
+      font-size: 13px;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
 
-<header class="navbar no-print">
-  <div class="container nav-inner">
-    <a href="https://ibb.co/5XV5SRCv" class="brand" onclick="navigate('home'); return false;">
-      <img src="https://i.ibb.co/8nVjf7G2/file-00000000a9e89211a6653e4521518afa.png" alt="DSEVORA Logo" class="brand-logo">
-      <span>DSEVORA</span>
-    </a>
+  <header>
+    <div class="logo">DSEVORA</div>
+    <div class="status-badge">● 1 TB Storage Full</div>
+  </header>
 
-    <nav class="nav-links" id="desktopNav">
-      <a href="#home" class="nav-link active" data-page="home" onclick="navigate('home'); return false;">Home</a>
-      <a href="#about" class="nav-link" data-page="about" onclick="navigate('about'); return false;">About Us</a>
-      <a href="#courses" class="nav-link" data-page="courses" onclick="navigate('courses'); return false;">Courses</a>
-      <a href="#live" class="nav-link" data-page="live" onclick="navigate('live'); return false;">Live Classes</a>
-      <a href="#freelancing" class="nav-link" data-page="freelancing" onclick="navigate('freelancing'); return false;">Freelancing</a>
-      <a href="#certificates" class="nav-link" data-page="certificates" onclick="navigate('certificates'); return false;">Certificates</a>
-      <a href="#contact" class="nav-link" data-page="contact" onclick="navigate('contact'); return false;">Contact Us</a>
-    </nav>
+  <main class="container">
+    <section class="card">
+      <h2>Primary Cloud Plan</h2>
+      <div class="storage-big">1 TB / 1 TB</div>
+      <div class="storage-sub">DSEVORA Pro Cloud Storage — Capacity Reached</div>
 
-    <div class="nav-actions" id="desktopActions"></div>
-
-    <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-    </button>
-  </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#home" class="nav-link" onclick="navigate('home'); toggleMobileMenu(); return false;">Home</a>
-    <a href="#about" class="nav-link" onclick="navigate('about'); toggleMobileMenu(); return false;">About Us</a>
-    <a href="#courses" class="nav-link" onclick="navigate('courses'); toggleMobileMenu(); return false;">Courses</a>
-    <a href="#live" class="nav-link" onclick="navigate('live'); toggleMobileMenu(); return false;">Live Classes</a>
-    <a href="#freelancing" class="nav-link" onclick="navigate('freelancing'); toggleMobileMenu(); return false;">Freelancing</a>
-    <a href="#certificates" class="nav-link" onclick="navigate('certificates'); toggleMobileMenu(); return false;">Certificates</a>
-    <a href="#contact" class="nav-link" onclick="navigate('contact'); toggleMobileMenu(); return false;">Contact Us</a>
-    <div id="mobileActions" class="flex flex-col gap-1 mt-1"></div>
-  </div>
-</header>
-
-<main id="appRoot"></main>
-
-<footer class="no-print">
-  <div class="container">
-    <div class="grid grid-4">
-      <div>
-        <a href="https://ibb.co/5XV5SRCv" class="brand mb-1" onclick="navigate('home'); return false;">
-          <img src="https://i.ibb.co/8nVjf7G2/file-00000000a9e89211a6653e4521518afa.png" alt="DSEVORA Logo" class="brand-logo">
-          <span>DSEVORA</span>
-        </a>
-        <p style="color:var(--muted); font-size:0.9rem;">Learn Skills. Build Your Future. Lifetime access digital education, freelancing, and career development.</p>
+      <div class="alert-box">
+        Your 1 TB storage is 100% full. New uploads are paused until you activate your 500 GB expansion plan.
       </div>
-      <div>
-        <h4 class="mb-1">Platform</h4>
-        <div class="flex flex-col gap-1" style="font-size:0.88rem; color:var(--muted);">
-          <a href="#home" onclick="navigate('home'); return false;">Home</a>
-          <a href="#about" onclick="navigate('about'); return false;">About Us</a>
-          <a href="#courses" onclick="navigate('courses'); return false;">Courses</a>
-          <a href="#live" onclick="navigate('live'); return false;">Live Classes</a>
+
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill-full"></div>
+      </div>
+      <div class="progress-text">
+        <span>Used: 1,024 GB (100%)</span>
+        <span>Free: 0 GB</span>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-box">
+          <div class="detail-label">Purchased On</div>
+          <div class="detail-value">26 December 2026</div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-label">Plan Capacity</div>
+          <div class="detail-value">1 TB (1,024 GB)</div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-label">Storage Status</div>
+          <div class="detail-value" style="color: #f87171;">Full (100%)</div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-label">Cloud Zone</div>
+          <div class="detail-value">India Cloud Zone</div>
         </div>
       </div>
-      <div>
-        <h4 class="mb-1">Learner Tools</h4>
-        <div class="flex flex-col gap-1" style="font-size:0.88rem; color:var(--muted);">
-          <a href="#freelancing" onclick="navigate('freelancing'); return false;">Freelancing</a>
-          <a href="#certificates" onclick="navigate('certificates'); return false;">Verify Certificate</a>
-          <a href="#contact" onclick="navigate('contact'); return false;">Contact Us</a>
-          <a href="#login" onclick="openAuthModal('login'); return false;">Student Login</a>
+    </section>
+
+    <section class="card">
+      <h2>Add-On Expansion</h2>
+
+      <div class="addon-card">
+        <div class="addon-top">
+          <div class="addon-title">+ 500 GB Cloud Storage</div>
+          <div class="addon-tag">Queued for Today</div>
+        </div>
+        <div class="addon-meta">
+          Purchase Date: <strong>27 December 2026</strong><br>
+          Merges directly with your existing 1 TB DSEVORA vault.
+        </div>
+
+        <div class="summary-row">
+          <span>Existing Plan (Bought 26 Dec 2026)</span>
+          <strong>1 TB (Full)</strong>
+        </div>
+        <div class="summary-row">
+          <span>New Add-On (Buying 27 Dec 2026)</span>
+          <strong>+ 500 GB</strong>
+        </div>
+        <div class="summary-row">
+          <span>Total Pool After Purchase</span>
+          <strong style="color: #38bdf8;">1.5 TB (500 GB Free)</strong>
         </div>
       </div>
-      <div>
-        <h4 class="mb-1">Support</h4>
-        <p id="footerContact" style="font-size:0.88rem; color:var(--muted);"></p>
+
+      <button id="buyBtn" class="btn" onclick="activateAddon()">Buy 500 GB Cloud Storage Today</button>
+
+      <div id="receiptBox" class="receipt-box">
+        <strong>Expansion Ready / Activated</strong><br>
+        500 GB add-on logged for 27 December 2026. Combined DSEVORA capacity: 1.5 TB (1,024 GB used on 1 TB plan + 500 GB available).
       </div>
-    </div>
-    <div class="footer-copy">
-      <strong>&copy; 2026 DSEVORA.</strong> All rights reserved.
-    </div>
-  </div>
-</footer>
+    </section>
+  </main>
 
-<div id="modalRoot"></div>
-<div class="toast-wrap" id="toastRoot"></div>
+  <footer>
+    &copy; 2026 DSEVORA Cloud Storage. All rights reserved.
+  </footer>
 
-<script>
-const STORAGE_KEY = 'dsevora_lms_v8';
-const PAYMENT_QR_IMAGE_URL = 'https://i.ibb.co/XxHS1872/IMG-20261226-WA0007.jpg';
-
-async function sha256(text) {
-  try {
-    if (window.crypto && crypto.subtle) {
-      const buf = new TextEncoder().encode('dsevora::' + text);
-      const digest = await crypto.subtle.digest('SHA-256', buf);
-      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+  <script>
+    function activateAddon() {
+      const btn = document.getElementById("buyBtn");
+      const receipt = document.getElementById("receiptBox");
+      btn.textContent = "500 GB Add-On Selected (27 Dec 2026)";
+      btn.classList.add("btn-success");
+      receipt.style.display = "block";
     }
-  } catch (_) {}
-  let h = 0x811c9dc5;
-  for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193); }
-  return 'h_' + (h >>> 0).toString(16);
-}
+  </script>
 
-function seedDB() {
-  return {
-    company: {
-      name: 'DSEVORA',
-      tagline: 'Learn Skills. Build Your Future.',
-      intro: 'DSEVORA is a modern online learning platform empowering students, homemakers, working professionals, and entrepreneurs with practical digital and freelancing skills with Lifetime Access.',
-      mission: 'Deliver affordable, mentor-led skill training with lifetime access, real projects, and verifiable credentials.',
-      vision: 'Build an inclusive global EdTech hub connecting learners to sustainable freelance and career paths.',
-      methods: 'Lifetime-access video modules, live interactive classes, PDF notes, timed quizzes, portfolio feedback, and dedicated support.',
-      achievements: '12,400+ Enrolled Learners • Lifetime Access • 4.9/5 Rating • QR-Verified Certificates',
-      email: 'support@dsevora.com',
-      phone: '+91 98765 43210',
-      founders: [
-        {
-          name: 'Supravat Manna',
-          role: 'Co-Founder | Affiliate Marketing Trainer | Online Skill Developer | Mentor',
-          qualification: 'BCA (Bachelor of Computer Applications)',
-          photo: 'https://i.ibb.co/QvJXvLwt/file-00000000f0e09211bf5ba783cd85341c.png',
-          link: 'https://ibb.co/hFgCFbzw',
-          bio: 'Supravat Manna is a passionate digital entrepreneur, affiliate marketing trainer, and online skill development expert dedicated to empowering individuals through digital education. With 6+ years of experience in Affiliate Marketing Training and 8+ years of experience in Online Skill Development, he has helped individuals understand digital opportunities and develop practical professional skills. He has successfully guided and mentored 5,000+ students through online and offline learning programs, helping them build knowledge, confidence, and digital skills. Holding a BCA (Bachelor of Computer Applications) qualification, Supravat combines technical knowledge with practical digital expertise.',
-          expertise: [
-            'Affiliate Marketing Training – 6+ Years',
-            'Online Skill Development – 8+ Years',
-            'Digital Marketing',
-            'Student Mentorship – 5,000+ Students Guided',
-            'Online Business Education',
-            'Professional Skill Development',
-            'Career Guidance'
-          ],
-          vision: 'To empower individuals with practical digital skills, quality education, and the right guidance to explore opportunities in the digital world.',
-          motto: 'Educating Minds. Developing Skills. Empowering Futures.'
-        },
-        {
-          name: 'Dhrubo Singha',
-          role: 'Co-Founder | Developer | Creative Designer | Technology Enthusiast',
-          qualification: 'B.Tech',
-          photo: 'https://i.ibb.co/QvKDJqDj/file-0000000078d49211839a8b449862afc8.png',
-          link: 'https://ibb.co/TMgWwnWq',
-          bio: 'Dhrubo Singha is a passionate technology enthusiast, creative professional, entrepreneur, and digital skill mentor with a strong interest in innovation and modern technology. With 3+ years of experience in Graphic Design, Video Editing, and Website Development, he combines creativity and technical expertise to build meaningful digital solutions. He also has 5+ years of experience in C Programming and Python, with a strong foundation in programming, logical thinking, and problem-solving. He has successfully guided and mentored 2,000+ students through online and offline learning, helping them explore technology and develop practical digital skills. Holding a B.Tech degree, Dhrubo combines technical knowledge with creative vision to transform ideas into practical solutions.',
-          expertise: [
-            'Graphic Design – 3+ Years',
-            'Video Editing – 3+ Years',
-            'Website Development – 3+ Years',
-            'C Programming – 5+ Years',
-            'Python Programming – 5+ Years',
-            'Student Mentorship – 2,000+ Students Guided',
-            'Digital Innovation & Technology'
-          ],
-          vision: 'To make technology, creativity, and digital skills accessible to everyone through innovation, education, and practical learning.',
-          motto: 'Building Ideas. Creating Solutions. Inspiring Innovation.'
-        }
-      ],
-      instructors: [
-        { name: 'Supravat Manna', role: 'Co-Founder & Affiliate/Skill Mentor', exp: '8+ yrs' },
-        { name: 'Dhrubo Singha', role: 'Co-Founder, Developer & Designer', exp: '5+ yrs' }
-      ]
-    },
-    categories: [
-      'Affiliate Marketing', 'Digital Marketing', 'Video Editing', 'Graphic Design',
-      'Photo Editing', 'C Programming', 'Python', 'Communication Skills',
-      'Website Development', 'Public Speaking', 'Freelancing'
-    ],
-    packages: [
-      {
-        id: 'pkg_pro', name: 'PRO + NORMAL', price: 1500, duration: 'Lifetime Access', badge: 'Starter • Lifetime', featured: false,
-        category: 'Video Editing', instructor: 'Dhrubo Singha',
-        banner: 'https://i.ibb.co/MxHmd9tv/file-00000000ede09210acc0a2a8251a1d27.png',
-        bannerLink: 'https://ibb.co/VcGs63z1',
-        description: 'Essential video editing skills for beginners with lifetime access.',
-        features: ['Lifetime Access', 'Normal Video Editing'],
-        modules: [
-          { title: 'Module 1: Editing Basics', lessons: [
-            { id: 'l1', title: 'Timeline Cuts & Transitions', dur: '18m', notes: 'Cut pacing, jump cuts, cross-dissolves, and 1080p export settings.' },
-            { id: 'l2', title: 'Audio Cleanup & Music', dur: '21m', notes: 'Voice leveling, noise reduction, and copyright-safe audio.' }
-          ]}
-        ]
-      },
-      {
-        id: 'pkg_prem', name: 'PREMIUM + ADVANCE', price: 3000, duration: 'Lifetime Access', badge: 'Most Popular • Lifetime', featured: true,
-        category: 'Graphic Design', instructor: 'Dhrubo Singha & Supravat Manna',
-        banner: 'https://i.ibb.co/Lz41BV52/file-00000000e5b092108059942045d69e6a.png',
-        bannerLink: 'https://ibb.co/8DF9G1cS',
-        description: 'Advanced editing, graphic design, photo editing, and communication mastery with lifetime access.',
-        features: ['Lifetime Access', 'Advanced Video Editing', 'Graphic Design', 'Photo Editing', 'Communication Skills'],
-        modules: [
-          { title: 'Module 1: Motion & Color', lessons: [
-            { id: 'l4', title: 'Color Grading & Keyframes', dur: '28m', notes: 'LUT workflows, curves, skin tones, and motion easing.' },
-            { id: 'l5', title: 'Social Campaign Design', dur: '25m', notes: 'Typography hierarchy, grid systems, and poster layout.' }
-          ]},
-          { title: 'Module 2: Photo Retouching', lessons: [
-            { id: 'l6', title: 'Frequency Separation & Export', dur: '22m', notes: 'Clean masking, lighting balance, and web optimization.' }
-          ]}
-        ]
-      },
-      {
-        id: 'pkg_plus', name: 'PREMIUM PLUS', price: 7000, duration: 'Lifetime Access', badge: 'Complete Career • Lifetime', featured: false,
-        category: 'Website Development', instructor: 'Dhrubo Singha & Supravat Manna',
-        banner: 'https://i.ibb.co/zWCCNr2R/file-00000000c1c89210b787d2bf90404b48.png',
-        bannerLink: 'https://ibb.co/Ngff7sNj',
-        description: 'Full stack creative, programming, freelancing, portfolio, Canva, and placement support with lifetime access.',
-        features: [
-          'Lifetime Access', 'Professional Video Editing', 'Graphic Design', 'Photo Editing', 'C Programming',
-          'Python Programming', 'Communication Skills', 'Website Development', 'Public Speaking',
-          'Freelancing', 'Portfolio Creation', 'Canva Design', 'Internal Placement Assistance'
-        ],
-        modules: [
-          { title: 'Module 1: Programming & Web', lessons: [
-            { id: 'l7', title: 'C & Python Foundations', dur: '35m', notes: 'Variables, loops, functions, and problem-solving patterns.' },
-            { id: 'l8', title: 'Responsive Web Development', dur: '40m', notes: 'Semantic HTML, CSS Grid/Flexbox, and DOM scripting.' }
-          ]},
-          { title: 'Module 2: Freelancing & Career', lessons: [
-            { id: 'l9', title: 'Portfolio & Client Proposals', dur: '30m', notes: 'Case studies, pricing packages, and interview readiness.' }
-          ]}
-        ]
-      }
-    ],
-    users: [
-      {
-        id: 'DSE2026001', name: 'Ananya Roy', email: 'student@dsevora.com', phone: '9876500001',
-        role: 'student', category: 'School/College Student', state: 'West Bengal', city: 'Kolkata',
-        address: 'Salt Lake, Kolkata, West Bengal', age: 21,
-        dob: '2005-06-15', referralCode: 'DSEV-ANANYA', referredBy: '', active: true,
-        passwordHash: '', createdAt: '2026-08-10'
-      },
-      {
-        id: 'ADM001', name: 'DSEVORA Super Admin', email: 'admin@dsevora.com', phone: '9876500000',
-        role: 'super_admin', category: 'Admin', state: 'West Bengal', city: 'Kolkata',
-        address: 'Kolkata, West Bengal', age: 26,
-        referralCode: 'DSEV-ADMIN', referredBy: '', active: true,
-        passwordHash: '', createdAt: '2026-01-01'
-      },
-      {
-        id: 'INST001', name: 'Dhrubo Singha', email: 'instructor@dsevora.com', phone: '9876500002',
-        role: 'instructor', category: 'Instructor', state: 'West Bengal', city: 'Asansol',
-        address: 'Asansol, West Bengal', age: 22,
-        referralCode: 'DSEV-DHRUBO', referredBy: '', active: true,
-        passwordHash: '', createdAt: '2026-02-01'
-      },
-      {
-        id: 'SUP001', name: 'Neha Das', email: 'support@dsevora.com', phone: '9876500003',
-        role: 'support_staff', category: 'Support Staff', state: 'Karnataka', city: 'Bengaluru',
-        address: 'Bengaluru, Karnataka', age: 24,
-        referralCode: 'DSEV-NEHA', referredBy: '', active: true,
-        passwordHash: '', createdAt: '2026-03-01'
-      }
-    ],
-    enrollments: [
-      { id: 'ENR001', userId: 'DSE2026001', packageId: 'pkg_prem', status: 'active', access: 'Lifetime Access', completedLessons: ['l4'], paidAmount: 3000, date: '2026-09-01' }
-    ],
-    enrollmentRequests: [],
-    liveClasses: [
-      { id: 'LC1', title: 'Short-Form Editing & Hook Retention', instructor: 'Dhrubo Singha', datetime: '2026-12-28 19:00', desc: 'Live breakdown of pacing, captions, and exports.', link: 'https://meet.google.com/new', recording: 'https://example.com/rec-1' },
-      { id: 'LC2', title: 'Affiliate & Digital Skill Roadmap', instructor: 'Supravat Manna', datetime: '2026-12-30 20:00', desc: 'Practical mentorship, positioning, and client proposals.', link: 'https://meet.google.com/new', recording: 'https://example.com/rec-2' }
-    ],
-    quizzes: [
-      {
-        id: 'QZ1', title: 'Digital Skills & Editing Assessment', packageId: 'pkg_pro', durationSec: 180, marksPerQ: 20,
-        questions: [
-          { type: 'mcq', q: 'Which frame rate is standard for smooth vertical reels?', options: ['12 fps', '30 or 60 fps', '8 fps', '120 fps'], ans: '30 or 60 fps' },
-          { type: 'tf', q: 'Contrast and typography hierarchy improve readability.', options: ['True', 'False'], ans: 'True' },
-          { type: 'mcq', q: 'What protects student passwords in a secure system?', options: ['Plain text', 'Salted hashing', 'URL params', 'Comments'], ans: 'Salted hashing' }
-        ]
-      }
-    ],
-    quizResults: [
-      { id: 'QR1', userId: 'DSE2026001', quizId: 'QZ1', score: 40, total: 60, pct: 67, date: '2026-10-15' }
-    ],
-    certificates: [
-      { id: 'CERT-DSE-2026-8841', userId: 'DSE2026001', studentName: 'Ananya Roy', courseName: 'PRO + NORMAL', issueDate: '2026-10-20', instructor: 'Dhrubo Singha', valid: true }
-    ],
-    referrals: [
-      { id: 'REF1', referrerId: 'DSE2026001', referredUserId: 'DSE2026001', referredName: 'Demo Referral', status: 'verified', reward: 150, date: '2026-10-05' }
-    ],
-    tickets: [
-      { id: 'TKT101', userId: 'DSE2026001', name: 'Ananya Roy', email: 'student@dsevora.com', subject: 'PDF notes download', message: 'Need offline copy of Module 2 notes.', status: 'In Progress', reply: 'Notes link enabled in your course viewer.', date: '2026-11-12' }
-    ],
-    upgrades: [
-      { id: 'UPG1', userId: 'DSE2026001', currentPkg: 'pkg_prem', targetPkg: 'pkg_plus', status: 'pending', date: '2026-12-01' }
-    ],
-    feedbacks: [
-      { id: 'FB1', name: 'Ananya Roy', course: 'PREMIUM + ADVANCE', rating: 5, comment: 'Clear lessons and practical assignments.', suggestion: 'Add more live portfolio teardowns.', approved: true },
-      { id: 'FB2', name: 'Sourav Chatterjee', course: 'PREMIUM PLUS', rating: 5, comment: 'Lifetime access is huge. C, Python, and web modules helped me land my first freelance gig.', suggestion: '', approved: true },
-      { id: 'FB3', name: 'Ritika Sen', course: 'PRO + NORMAL', rating: 5, comment: 'Very beginner-friendly editing cuts and communication tips.', suggestion: '', approved: true },
-      { id: 'FB4', name: 'Subhajit Mondal', course: 'PREMIUM + ADVANCE', rating: 4, comment: 'Color grading and poster design sessions are super practical.', suggestion: '', approved: true },
-      { id: 'FB5', name: 'Priyanka Ghosh', course: 'PREMIUM PLUS', rating: 5, comment: 'Mentorship from Dhrubo and Supravat gave me real confidence.', suggestion: '', approved: true },
-      { id: 'FB6', name: 'Arindam Pal', course: 'PRO + NORMAL', rating: 5, comment: 'No expiry tension—I can revise anytime on mobile or laptop.', suggestion: '', approved: true },
-      { id: 'FB7', name: 'Moumita Banerjee', course: 'PREMIUM + ADVANCE', rating: 5, comment: 'Photo retouching and Canva workflows saved me hours every week.', suggestion: '', approved: true },
-      { id: 'FB8', name: 'Debashis Sarkar', course: 'PREMIUM PLUS', rating: 4, comment: 'Great portfolio structure and client proposal templates.', suggestion: '', approved: true },
-      { id: 'FB9', name: 'Sneha Karmakar', course: 'PRO + NORMAL', rating: 5, comment: 'Clean audio cleanup tutorials and simple explanations.', suggestion: '', approved: true }
-    ],
-    notifications: [
-      { id: 'N1', userId: 'all', title: 'Welcome to DSEVORA', body: 'All packages include Lifetime Access. Check Upcoming Live Classes and complete your quizzes.', date: '2026-12-01' }
-    ],
-    payments: [
-      { id: 'PAY1', userId: 'DSE2026001', packageId: 'pkg_prem', amount: 3000, method: 'UPI / Demo', status: 'Paid', date: '2026-09-01' }
-    ],
-    settings: { referralRewardEnabled: true, referralRewardAmount: 250, referralTerms: 'Rewards apply after admin verification of completed enrollment.' },
-    faqs: [
-      { q: 'How do I access courses after enrolling?', a: 'Complete payment on the Enroll form, then log in with your credentials via Student Login. All packages include Lifetime Access.' },
-      { q: 'Can I upgrade my package later?', a: 'Yes. Go to Upgrade Package in your dashboard to request an upgrade for admin approval.' },
-      { q: 'How are certificates verified?', a: 'Every certificate carries a unique ID and QR matrix verifiable on the Certificates page.' }
-    ]
-  };
-}
-
-let DB = null;
-let session = null;
-let currentPage = 'home';
-let currentCat = 'All';
-let dashTab = 'overview';
-let adminTab = 'overview';
-let activeCourseId = null;
-let activeLessonId = null;
-let quizTimer = null;
-
-async function initDB() {
-  const raw = localStorage.getItem(STORAGE_KEY);
-  if (raw) {
-    try { DB = JSON.parse(raw); } catch (_) { DB = seedDB(); }
-  } else {
-    DB = seedDB();
-  }
-  const defaults = {
-    'student@dsevora.com': 'password123',
-    'admin@dsevora.com': 'admin123',
-    'instructor@dsevora.com': 'inst123',
-    'support@dsevora.com': 'supp123'
-  };
-  for (const u of DB.users) {
-    if (!u.passwordHash && defaults[u.email]) {
-      u.passwordHash = await sha256(defaults[u.email]);
-    }
-  }
-  saveDB();
-  const savedSess = sessionStorage.getItem('dsevora_sess') || localStorage.getItem('dsevora_sess_rem');
-  if (savedSess) {
-    try {
-      const parsed = JSON.parse(savedSess);
-      const found = DB.users.find(u => u.id === parsed.userId && u.active);
-      if (found) session = { userId: found.id, role: found.role };
-    } catch (_) {}
-  }
-}
-
-function saveDB() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
-}
-
-function currentUser() {
-  if (!session) return null;
-  return DB.users.find(u => u.id === session.userId) || null;
-}
-
-function toast(msg, type = 'success') {
-  const wrap = document.getElementById('toastRoot');
-  const el = document.createElement('div');
-  el.className = 'toast ' + (type === 'error' ? 'error' : type === 'warn' ? 'warn' : '');
-  el.textContent = msg;
-  wrap.appendChild(el);
-  setTimeout(() => el.remove(), 3600);
-}
-
-function esc(s) {
-  return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-}
-
-function toggleMobileMenu() {
-  document.getElementById('mobileMenu').classList.toggle('open');
-}
-
-function navigate(page) {
-  currentPage = page;
-  document.querySelectorAll('#desktopNav .nav-link').forEach(a => {
-    a.classList.toggle('active', a.dataset.page === page);
-  });
-  render();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function renderAuthControls() {
-  const u = currentUser();
-  const desk = document.getElementById('desktopActions');
-  const mob = document.getElementById('mobileActions');
-  if (!u) {
-    const html = `
-      <button class="btn btn-primary btn-sm" onclick="openAuthModal('login')">Student Login</button>
-    `;
-    desk.innerHTML = html;
-    mob.innerHTML = html;
-  } else {
-    const isAdmin = u.role !== 'student';
-    const html = `
-      <button class="btn btn-soft btn-sm" onclick="navigate('${isAdmin ? 'admin' : 'dashboard'}')">${isAdmin ? 'Admin Panel' : 'Dashboard'}</button>
-      <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
-    `;
-    desk.innerHTML = html;
-    mob.innerHTML = html;
-  }
-}
-
-function render() {
-  renderAuthControls();
-  document.getElementById('footerContact').innerHTML = `${esc(DB.company.email)}<br>${esc(DB.company.phone)}`;
-  const root = document.getElementById('appRoot');
-  if (currentPage === 'home') root.innerHTML = viewHome();
-  else if (currentPage === 'about') root.innerHTML = viewAbout();
-  else if (currentPage === 'courses') root.innerHTML = viewCourses();
-  else if (currentPage === 'live') root.innerHTML = viewLive();
-  else if (currentPage === 'freelancing') root.innerHTML = viewFreelancing();
-  else if (currentPage === 'certificates') root.innerHTML = viewCertificatesPage();
-  else if (currentPage === 'contact') root.innerHTML = viewContact();
-  else if (currentPage === 'dashboard') root.innerHTML = viewStudentDashboard();
-  else if (currentPage === 'admin') root.innerHTML = viewAdminDashboard();
-  else root.innerHTML = viewHome();
-}
-
-function packageCardHTML(pkg) {
-  const u = currentUser();
-  const enrolled = u && DB.enrollments.some(e => e.userId === u.id && e.packageId === pkg.id);
-  const defaultBanners = {
-    pkg_pro: { img: 'https://i.ibb.co/MxHmd9tv/file-00000000ede09210acc0a2a8251a1d27.png', link: 'https://ibb.co/VcGs63z1' },
-    pkg_prem: { img: 'https://i.ibb.co/Lz41BV52/file-00000000e5b092108059942045d69e6a.png', link: 'https://ibb.co/8DF9G1cS' },
-    pkg_plus: { img: 'https://i.ibb.co/zWCCNr2R/file-00000000c1c89210b787d2bf90404b48.png', link: 'https://ibb.co/Ngff7sNj' }
-  };
-  const bannerSrc = pkg.banner || defaultBanners[pkg.id]?.img || '';
-  const bannerHref = pkg.bannerLink || defaultBanners[pkg.id]?.link || '#courses';
-  return `
-    <div class="card pkg-card ${pkg.featured ? 'featured' : ''}">
-      <div class="flex justify-between items-center">
-        <span class="badge">${esc(pkg.badge || 'Course')}</span>
-        <span style="font-size:0.84rem; color:var(--primary-dark); font-weight:700;">Lifetime Access</span>
-      </div>
-      <h3 class="mt-2">${esc(pkg.name)}</h3>
-      <div class="pkg-price">₹${Number(pkg.price).toLocaleString('en-IN')}</div>
-      <p style="color:var(--muted); font-size:0.9rem;">${esc(pkg.description)}</p>
-      <div class="mt-1" style="font-size:0.83rem; color:var(--muted);"><strong>Mentor:</strong> ${esc(pkg.instructor)}</div>
-      <ul class="pkg-list">
-        ${(pkg.features || []).map(f => `<li><span style="color:var(--primary);font-weight:800;">✓</span><span>${esc(f)}</span></li>`).join('')}
-      </ul>
-      ${bannerSrc ? `
-        <a href="${esc(bannerHref)}" target="_blank" rel="noopener" class="pkg-banner-wrap mb-2">
-          <img src="${esc(bannerSrc)}" alt="${esc(pkg.name)} Banner" class="pkg-banner">
-        </a>
-      ` : ''}
-      <div class="flex gap-1">
-        ${enrolled
-          ? `<button class="btn btn-soft w-full" onclick="openCoursePlayer('${pkg.id}')">Continue Learning</button>`
-          : `<button class="btn btn-primary w-full" onclick="openEnrollModal('${pkg.id}')">Enroll Now</button>`}
-        <button class="btn btn-outline btn-sm" onclick="openPackageDetails('${pkg.id}')">Details</button>
-      </div>
-    </div>
-  `;
-}
-
-function foundersSectionHTML() {
-  const founders = DB.company.founders || [];
-  return `
-    <h3 class="mt-4 mb-2">About the Founders</h3>
-    <div class="grid grid-2">
-      ${founders.map(f => `
-        <div class="card founder-card">
-          <a href="${esc(f.link)}" target="_blank" rel="noopener" class="founder-photo-wrap">
-            <img src="${esc(f.photo)}" alt="${esc(f.name)}" class="founder-photo">
-          </a>
-          <div>
-            <span class="badge">${esc(f.qualification)}</span>
-            <h4 class="mt-1" style="font-size:1.25rem;">${esc(f.name)}</h4>
-            <p style="color:var(--primary-dark); font-size:0.88rem; font-weight:700;">${esc(f.role)}</p>
-          </div>
-          <p style="color:var(--muted); font-size:0.92rem;">${esc(f.bio)}</p>
-          <div>
-            <strong style="font-size:0.9rem;">Areas of Expertise</strong>
-            <ul class="founder-list mt-1">
-              ${(f.expertise || []).map(item => `<li>${esc(item)}</li>`).join('')}
-            </ul>
-          </div>
-          <div class="founder-vision">
-            <strong>My Vision:</strong> ${esc(f.vision)}
-            <div class="mt-1" style="color:var(--primary-dark); font-weight:700;">${esc(f.motto)}</div>
-          </div>
-        </div>
-      `).join('')}
-    </div>
-  `;
-}
-
-function shuffleArray(arr) {
-  const copy = arr.slice();
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
-function viewHome() {
-  const approvedFb = shuffleArray(DB.feedbacks.filter(f => f.approved));
-  return `
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="badge">DSEVORA • Lifetime Access • Learn Skills. Build Your Future.</span>
-          <h1>Transform Your Skills. <span class="hl">Create Your Future.</span></h1>
-          <p>Learn digital skills, video editing, graphic design, programming, freelancing and website development with DSEVORA — all packages include Lifetime Access.</p>
-          <div class="flex flex-wrap gap-1">
-            <button class="btn btn-primary" onclick="navigate('courses')">Explore Courses</button>
-            <button class="btn btn-soft" onclick="openAuthModal('login')">Student Login</button>
-          </div>
-        </div>
-        <div class="card" style="background:linear-gradient(145deg,#ffffff,#dcfce7);">
-          <div class="badge mb-1">Live Platform Snapshot</div>
-          <h3>Lifetime Access Packages</h3>
-          <p style="color:var(--muted); font-size:0.9rem;">Structured modules, mentor feedback, timed quizzes, and QR-verifiable certificates.</p>
-          <div class="grid grid-2 mt-2" style="gap:0.75rem;">
-            <div class="stat-card"><div class="stat-val">${DB.users.filter(u=>u.role==='student').length + 1240}</div><div class="stat-lbl">Students</div></div>
-            <div class="stat-card"><div class="stat-val">${DB.packages.length}</div><div class="stat-lbl">Packages</div></div>
-            <div class="stat-card"><div class="stat-val">${DB.liveClasses.length}</div><div class="stat-lbl">Live Classes</div></div>
-            <div class="stat-card"><div class="stat-val">${DB.certificates.length + 840}</div><div class="stat-lbl">Certificates</div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container">
-        <div class="section-header">
-          <span class="badge">Featured Packages • Lifetime Access</span>
-          <h2>Choose Your Learning Path</h2>
-          <p>One-time payment with Lifetime Access, mentor guidance, and practical assignments.</p>
-        </div>
-        <div class="grid grid-3">${DB.packages.map(packageCardHTML).join('')}</div>
-      </div>
-    </section>
-
-    <section style="background:var(--primary-tint); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
-      <div class="container">
-        <div class="section-header">
-          <span class="badge">Why Choose DSEVORA</span>
-          <h2>Built for Real Outcomes</h2>
-        </div>
-        <div class="grid grid-4">
-          <div class="card"><h4>Lifetime Access</h4><p style="color:var(--muted);font-size:0.9rem;" class="mt-1">Every package stays in your account forever — revisit lessons anytime.</p></div>
-          <div class="card"><h4>Protected Course Player</h4><p style="color:var(--muted);font-size:0.9rem;" class="mt-1">Module notes, lesson tracking, progress bars, and quizzes in one place.</p></div>
-          <div class="card"><h4>Verified Credentials</h4><p style="color:var(--muted);font-size:0.9rem;" class="mt-1">Printable certificates with unique IDs and instant public QR verification.</p></div>
-          <div class="card"><h4>Referral & Support</h4><p style="color:var(--muted);font-size:0.9rem;" class="mt-1">Track referrals, upgrade packages, and raise tickets with clear status updates.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container">
-        <div class="section-header">
-          <span class="badge">Student Testimonials</span>
-          <h2>Approved Learner Feedback</h2>
-        </div>
-        <div class="grid grid-3">
-          ${approvedFb.map(f => `
-            <div class="card">
-              <div style="color:#eab308; font-weight:800;">${'★'.repeat(f.rating)}${'☆'.repeat(5-f.rating)}</div>
-              <p class="mt-1" style="font-size:0.92rem;">"${esc(f.comment)}"</p>
-              <div class="mt-2" style="font-weight:700; font-size:0.88rem;">${esc(f.name)} <span class="badge">${esc(f.course)}</span></div>
-            </div>
-          `).join('')}
-        </div>
-        <div class="text-center mt-3">
-          <button class="btn btn-outline" onclick="openFeedbackModal()">Submit Student Feedback</button>
-        </div>
-      </div>
-    </section>
-
-    <section style="background:var(--primary-tint); border-top:1px solid var(--border);">
-      <div class="container" style="max-width:860px;">
-        <div class="section-header">
-          <span class="badge">FAQ</span>
-          <h2>Frequently Asked Questions</h2>
-        </div>
-        ${DB.faqs.map((item, idx) => `
-          <div class="faq-item ${idx===0?'open':''}">
-            <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>${esc(item.q)}</span><span>+</span></button>
-            <div class="faq-a">${esc(item.a)}</div>
-          </div>
-        `).join('')}
-      </div>
-    </section>
-  `;
-}
-
-function viewAbout() {
-  const c = DB.company;
-  return `
-    <section>
-      <div class="container">
-        <div class="section-header">
-          <span class="badge">About DSEVORA</span>
-          <h2>${esc(c.name)} — ${esc(c.tagline)}</h2>
-          <p>${esc(c.intro)}</p>
-        </div>
-        <div class="grid grid-3">
-          <div class="card"><h3>Mission</h3><p class="mt-1" style="color:var(--muted);">${esc(c.mission)}</p></div>
-          <div class="card"><h3>Vision</h3><p class="mt-1" style="color:var(--muted);">${esc(c.vision)}</p></div>
-          <div class="card"><h3>Teaching Methods</h3><p class="mt-1" style="color:var(--muted);">${esc(c.methods)}</p></div>
-        </div>
-        <div class="card mt-3">
-          <h3>Achievements</h3>
-          <p class="mt-1" style="color:var(--primary-dark); font-weight:700;">${esc(c.achievements)}</p>
-        </div>
-        ${foundersSectionHTML()}
-        <h3 class="mt-4 mb-2">Instructors</h3>
-        <div class="grid grid-2">
-          ${(c.instructors||[]).map(ins => `
-            <div class="card">
-              <div class="badge mb-1">${esc(ins.exp)}</div>
-              <h4>${esc(ins.name)}</h4>
-              <p style="color:var(--muted); font-size:0.9rem;">${esc(ins.role)}</p>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-function viewCourses() {
-  const filtered = currentCat === 'All' ? DB.packages : DB.packages.filter(p => p.category === currentCat || (p.features||[]).some(f => f.toLowerCase().includes(currentCat.toLowerCase())));
-  return `
-    <section>
-      <div class="container">
-        <div class="section-header">
-          <span class="badge">Courses & Categories • Lifetime Access</span>
-          <h2>Skill Packages & Learning Tracks</h2>
-          <p>Every package includes Lifetime Access. Filter by skill category or enroll directly.</p>
-        </div>
-        <div class="flex flex-wrap justify-center gap-1 mb-3">
-          <button class="cat-pill ${currentCat==='All'?'active':''}" onclick="setCat('All')">All</button>
-          ${DB.categories.map(cat => `<button class="cat-pill ${currentCat===cat?'active':''}" onclick="setCat('${esc(cat)}')">${esc(cat)}</button>`).join('')}
-        </div>
-        <div class="grid grid-3">
-          ${(filtered.length ? filtered : DB.packages).map(packageCardHTML).join('')}
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-function setCat(cat) { currentCat = cat; render(); }
-
-function viewLive() {
-  return `
-    <section>
-      <div class="container">
-        <div class="section-header">
-          <span class="badge">Live Classes</span>
-          <h2>Upcoming Sessions & Recordings</h2>
-        </div>
-        <div class="grid grid-2">
-          ${DB.liveClasses.map(lc => `
-            <div class="card">
-              <div class="flex justify-between items-center"><span class="badge">${esc(lc.datetime)}</span><span style="font-size:0.85rem;color:var(--muted);">${esc(lc.instructor)}</span></div>
-              <h3 class="mt-2">${esc(lc.title)}</h3>
-              <p class="mt-1" style="color:var(--muted);font-size:0.9rem;">${esc(lc.desc)}</p>
-              <div class="flex gap-1 mt-3">
-                <a class="btn btn-primary btn-sm" href="${esc(lc.link)}" target="_blank" rel="noopener">Join Class</a>
-                <a class="btn btn-soft btn-sm" href="${esc(lc.recording)}" target="_blank" rel="noopener">Recording</a>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-function viewFreelancing() {
-  return `
-    <section>
-      <div class="container">
-        <div class="section-header">
-          <span class="badge">Career & Freelancing</span>
-          <h2>Portfolio, Proposals & Placement Track</h2>
-        </div>
-        <div class="grid grid-3">
-          <div class="card"><h3>01. Niche & Portfolio</h3><p class="mt-1" style="color:var(--muted);">Build 3–5 proof projects in editing, design, or web development with measurable outcomes.</p></div>
-          <div class="card"><h3>02. Client Outreach</h3><p class="mt-1" style="color:var(--muted);">Write clear scopes, milestones, revision limits, and transparent pricing packages.</p></div>
-          <div class="card"><h3>03. Placement Support</h3><p class="mt-1" style="color:var(--muted);">Available in PREMIUM PLUS with mock reviews and internal placement assistance.</p></div>
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-function viewCertificatesPage() {
-  return `
-    <section>
-      <div class="container" style="max-width:760px;">
-        <div class="section-header">
-          <span class="badge">Public Verification</span>
-          <h2>Verify DSEVORA Certificate</h2>
-          <p>Try sample ID: <code>CERT-DSE-2026-8841</code></p>
-        </div>
-        <div class="card">
-          <div class="flex gap-1">
-            <input id="verifyInput" class="form-control" placeholder="Enter Certificate ID (e.g. CERT-DSE-2026-8841)">
-            <button class="btn btn-primary" onclick="verifyCertificate()">Verify</button>
-          </div>
-          <div id="verifyResult" class="mt-3"></div>
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-function qrSvg(text) {
-  let seed = 0;
-  for (let i = 0; i < text.length; i++) seed = (seed * 31 + text.charCodeAt(i)) >>> 0;
-  const n = 13, cell = 7, size = n * cell;
-  let rects = '';
-  for (let r = 0; r < n; r++) {
-    for (let c = 0; c < n; c++) {
-      const corner = (r < 3 && c < 3) || (r < 3 && c >= n - 3) || (r >= n - 3 && c < 3);
-      const v = corner ? ((r === 0 || r === 2 || c === 0 || c === 2 || (r === 1 && c === 1)) ? 1 : 0) : (((seed >> ((r * n + c) % 24)) ^ (r * 7 + c * 3)) & 1);
-      if (v) rects += `<rect x="${c*cell}" y="${r*cell}" width="${cell}" height="${cell}" fill="#0f291e"/>`;
-    }
-  }
-  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="background:#fff;padding:6px;border:1px solid var(--border);border-radius:8px;">${rects}</svg>`;
-}
-
-function verifyCertificate() {
-  const id = (document.getElementById('verifyInput').value || '').trim().toUpperCase();
-  const cert = DB.certificates.find(c => c.id.toUpperCase() === id);
-  const box = document.getElementById('verifyResult');
-  if (!cert || !cert.valid) {
-    box.innerHTML = `<div class="badge badge-danger">Certificate Not Found or Invalid</div>`;
-    return;
-  }
-  box.innerHTML = `
-    <div class="cert-box">
-      <div class="badge">VERIFIED CERTIFICATE</div>
-      <h3 class="mt-2">${esc(cert.studentName)}</h3>
-      <p style="color:var(--muted);">has successfully completed <strong>${esc(cert.courseName)}</strong></p>
-      <div class="flex justify-between items-center mt-3" style="font-size:0.85rem;color:var(--muted);">
-        <div>ID: <strong>${esc(cert.id)}</strong><br>Issued: ${esc(cert.issueDate)}<br>Mentor: ${esc(cert.instructor)}</div>
-        <div>${qrSvg(cert.id)}</div>
-      </div>
-    </div>
-  `;
-}
-
-function viewContact() {
-  return `
-    <section>
-      <div class="container" style="max-width:740px;">
-        <div class="section-header">
-          <span class="badge">Support & Contact</span>
-          <h2>Submit a Support Ticket</h2>
-        </div>
-        <form class="card" onsubmit="submitSupportTicket(event)">
-          <div class="grid grid-2">
-            <div class="form-group"><label class="form-label">Full Name</label><input class="form-control" name="name" value="${esc(currentUser()?.name||'')}" required></div>
-            <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-control" name="email" value="${esc(currentUser()?.email||'')}" required></div>
-          </div>
-          <div class="form-group"><label class="form-label">Subject</label><input class="form-control" name="subject" required></div>
-          <div class="form-group"><label class="form-label">Message</label><textarea class="form-control" name="message" required></textarea></div>
-          <button class="btn btn-primary" type="submit">Submit Ticket</button>
-        </form>
-      </div>
-    </section>
-  `;
-}
-
-function submitSupportTicket(e) {
-  e.preventDefault();
-  const fd = new FormData(e.target);
-  const u = currentUser();
-  DB.tickets.unshift({
-    id: 'TKT' + Math.floor(1000 + Math.random() * 9000),
-    userId: u ? u.id : 'GUEST',
-    name: fd.get('name'), email: fd.get('email'), subject: fd.get('subject'),
-    message: fd.get('message'), status: 'Pending', reply: '', date: new Date().toISOString().slice(0,10)
-  });
-  saveDB();
-  toast('Support ticket submitted.');
-  e.target.reset();
-}
-
-function viewStudentDashboard() {
-  const u = currentUser();
-  if (!u) return viewHome();
-  const myEnr = DB.enrollments.filter(e => e.userId === u.id);
-  const myCerts = DB.certificates.filter(c => c.userId === u.id);
-  const myRefs = DB.referrals.filter(r => r.referrerId === u.id);
-  const myTickets = DB.tickets.filter(t => t.userId === u.id);
-  const myUpgrades = DB.upgrades.filter(g => g.userId === u.id);
-  const myQuizRes = DB.quizResults.filter(q => q.userId === u.id);
-  const refLink = `${location.origin}${location.pathname}?ref=${encodeURIComponent(u.referralCode)}`;
-
-  const tabs = [
-    ['overview', 'Overview'], ['courses', 'Enrolled Courses'], ['live', 'Live Classes'],
-    ['quizzes', 'Quizzes'], ['certs', 'Certificates'], ['referrals', 'Referrals'],
-    ['upgrade', 'Upgrade Package'], ['tickets', 'Support Tickets'], ['leaderboard', 'Leaderboard'], ['profile', 'Profile Settings']
-  ];
-
-  let body = '';
-  if (dashTab === 'overview') {
-    body = `
-      <div class="card mb-3">
-        <div class="flex justify-between items-center flex-wrap gap-2">
-          <div><h2>Welcome, ${esc(u.name)}</h2><p style="color:var(--muted);">Student ID: <strong>${esc(u.id)}</strong> • Referral Code: <strong>${esc(u.referralCode)}</strong></p></div>
-          <span class="badge">${esc(u.category)} • Lifetime Access</span>
-        </div>
-      </div>
-      <div class="grid grid-4 mb-3">
-        <div class="stat-card"><div class="stat-val">${myEnr.length}</div><div class="stat-lbl">Enrolled</div></div>
-        <div class="stat-card"><div class="stat-val">${myCerts.length}</div><div class="stat-lbl">Certificates</div></div>
-        <div class="stat-card"><div class="stat-val">${myRefs.length}</div><div class="stat-lbl">Referrals</div></div>
-        <div class="stat-card"><div class="stat-val">${myTickets.length}</div><div class="stat-lbl">Tickets</div></div>
-      </div>
-      <div class="card">
-        <h3 class="mb-2">Course Progress</h3>
-        ${myEnr.length ? myEnr.map(e => {
-          const pkg = DB.packages.find(p => p.id === e.packageId);
-          if (!pkg) return '';
-          const total = pkg.modules.reduce((a, m) => a + m.lessons.length, 0) || 1;
-          const pct = Math.min(100, Math.round((e.completedLessons.length / total) * 100));
-          return `
-            <div class="mb-2">
-              <div class="flex justify-between"><strong>${esc(pkg.name)} <span class="badge">Lifetime Access</span></strong><span>${pct}%</span></div>
-              <div class="progress-track mt-1"><div class="progress-fill" style="width:${pct}%"></div></div>
-              <button class="btn btn-soft btn-sm mt-1" onclick="openCoursePlayer('${pkg.id}')">Open Course Player</button>
-            </div>
-          `;
-        }).join('') : '<p style="color:var(--muted);">No enrollments yet. Visit Courses to enroll.</p>'}
-      </div>
-    `;
-  } else if (dashTab === 'courses') {
-    body = `<div class="grid grid-2">${myEnr.map(e => {
-      const pkg = DB.packages.find(p => p.id === e.packageId);
-      if (!pkg) return '';
-      const total = pkg.modules.reduce((a, m) => a + m.lessons.length, 0) || 1;
-      const pct = Math.min(100, Math.round((e.completedLessons.length / total) * 100));
-      return `<div class="card"><div class="badge mb-1">Lifetime Access</div><h3>${esc(pkg.name)}</h3><p style="color:var(--muted);font-size:0.9rem;">${esc(pkg.description)}</p><div class="progress-track mt-2"><div class="progress-fill" style="width:${pct}%"></div></div><div class="flex justify-between mt-2"><span class="badge">${pct}% Complete</span><button class="btn btn-primary btn-sm" onclick="openCoursePlayer('${pkg.id}')">Launch Player</button></div></div>`;
-    }).join('') || '<div class="card">No courses enrolled yet.</div>'}</div>`;
-  } else if (dashTab === 'live') {
-    body = `<div class="grid grid-2">${DB.liveClasses.map(lc => `<div class="card"><span class="badge">${esc(lc.datetime)}</span><h3 class="mt-1">${esc(lc.title)}</h3><p style="color:var(--muted);font-size:0.9rem;">${esc(lc.desc)}</p><a class="btn btn-primary btn-sm mt-2" href="${esc(lc.link)}" target="_blank">Join Class</a></div>`).join('')}</div>`;
-  } else if (dashTab === 'quizzes') {
-    body = `
-      <div class="grid grid-2 mb-3">
-        ${DB.quizzes.map(q => `<div class="card"><h3>${esc(q.title)}</h3><p style="color:var(--muted);font-size:0.88rem;">${q.questions.length} Questions • ${Math.round(q.durationSec/60)} min</p><button class="btn btn-primary btn-sm mt-2" onclick="openQuizModal('${q.id}')">Start Quiz</button></div>`).join('')}
-      </div>
-      <div class="card"><h3>Quiz History</h3><div class="table-wrap"><table><thead><tr><th>Quiz</th><th>Score</th><th>%</th><th>Date</th></tr></thead><tbody>${myQuizRes.map(r => `<tr><td>${esc(r.quizId)}</td><td>${r.score}/${r.total}</td><td>${r.pct}%</td><td>${esc(r.date)}</td></tr>`).join('') || '<tr><td colspan="4">No attempts yet.</td></tr>'}</tbody></table></div></div>
-    `;
-  } else if (dashTab === 'certs') {
-    body = `
-      <div class="card mb-3">
-        <h3>Issue Certificate for Completed Course</h3>
-        <div class="flex flex-wrap gap-1 mt-2">
-          ${myEnr.map(e => {
-            const pkg = DB.packages.find(p => p.id === e.packageId);
-            return pkg ? `<button class="btn btn-primary btn-sm" onclick="claimCertificate('${pkg.id}')">Generate Certificate: ${esc(pkg.name)}</button>` : '';
-          }).join('') || '<span style="color:var(--muted);">Enroll in a package first.</span>'}
-        </div>
-      </div>
-      <div class="grid grid-2">
-        ${myCerts.map(c => `<div class="cert-box"><div class="badge">CERTIFIED</div><h3 class="mt-1">${esc(c.studentName)}</h3><p style="font-size:0.9rem;">${esc(c.courseName)}</p><p style="font-size:0.8rem;color:var(--muted);">${esc(c.id)} • ${esc(c.issueDate)}</p><div class="mt-2">${qrSvg(c.id)}</div><button class="btn btn-outline btn-sm mt-2" onclick="openCertModal('${c.id}')">Print / View</button></div>`).join('')}
-      </div>
-    `;
-  } else if (dashTab === 'referrals') {
-    body = `
-      <div class="card mb-3">
-        <h3>Your Referral Link</h3>
-        <div class="flex gap-1 mt-2"><input class="form-control" readonly value="${esc(refLink)}"><button class="btn btn-primary" onclick="copyText('${esc(refLink)}')">Copy</button></div>
-        <p class="mt-2" style="font-size:0.86rem;color:var(--muted);">${esc(DB.settings.referralTerms)}</p>
-      </div>
-      <div class="card"><h3>Referral Log</h3><div class="table-wrap"><table><thead><tr><th>Referred</th><th>Status</th><th>Reward</th><th>Date</th></tr></thead><tbody>${myRefs.map(r => `<tr><td>${esc(r.referredName)}</td><td><span class="badge">${esc(r.status)}</span></td><td>₹${r.reward}</td><td>${esc(r.date)}</td></tr>`).join('') || '<tr><td colspan="4">No referrals yet.</td></tr>'}</tbody></table></div></div>
-    `;
-  } else if (dashTab === 'upgrade') {
-    body = `
-      <div class="card mb-3">
-        <h3>Request Package Upgrade</h3>
-        <form class="flex flex-wrap gap-1 mt-2" onsubmit="requestUpgrade(event)">
-          <select class="form-control" name="targetPkg" style="max-width:300px;">
-            ${DB.packages.map(p => `<option value="${p.id}">${esc(p.name)} — ₹${p.price} (Lifetime Access)</option>`).join('')}
-          </select>
-          <button class="btn btn-primary" type="submit">Request Upgrade</button>
-        </form>
-      </div>
-      <div class="card"><h3>Upgrade Requests</h3><div class="table-wrap"><table><thead><tr><th>Target</th><th>Status</th><th>Date</th></tr></thead><tbody>${myUpgrades.map(g => `<tr><td>${esc(g.targetPkg)}</td><td><span class="badge badge-warn">${esc(g.status)}</span></td><td>${esc(g.date)}</td></tr>`).join('') || '<tr><td colspan="3">No requests.</td></tr>'}</tbody></table></div></div>
-    `;
-  } else if (dashTab === 'tickets') {
-    body = `<div class="card"><h3>My Support Tickets</h3><div class="table-wrap"><table><thead><tr><th>ID</th><th>Subject</th><th>Status</th><th>Admin Reply</th></tr></thead><tbody>${myTickets.map(t => `<tr><td>${esc(t.id)}</td><td>${esc(t.subject)}</td><td><span class="badge">${esc(t.status)}</span></td><td>${esc(t.reply||'—')}</td></tr>`).join('') || '<tr><td colspan="4">No tickets.</td></tr>'}</tbody></table></div></div>`;
-  } else if (dashTab === 'leaderboard') {
-    const rows = DB.users.filter(x => x.role === 'student').map(st => {
-      const score = DB.quizResults.filter(r => r.userId === st.id).reduce((a, b) => a + b.score, 0);
-      const certs = DB.certificates.filter(c => c.userId === st.id).length;
-      return { name: st.name, id: st.id, score, certs };
-    }).sort((a,b) => b.score - a.score);
-    body = `<div class="card"><h3>Student Leaderboard</h3><div class="table-wrap"><table><thead><tr><th>Rank</th><th>Student</th><th>Quiz Points</th><th>Certificates</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>#${i+1}</td><td>${esc(r.name)}</td><td>${r.score}</td><td>${r.certs}</td></tr>`).join('')}</tbody></table></div></div>`;
-  } else if (dashTab === 'profile') {
-    body = `
-      <form class="card" onsubmit="updateProfile(event)">
-        <h3>Account Settings</h3>
-        <div class="grid grid-2 mt-2">
-          <div class="form-group"><label class="form-label">Full Name</label><input class="form-control" name="name" value="${esc(u.name)}" required></div>
-          <div class="form-group"><label class="form-label">Mobile</label><input class="form-control" name="phone" value="${esc(u.phone)}" required></div>
-          <div class="form-group"><label class="form-label">Age</label><input type="number" class="form-control" name="age" value="${esc(u.age||'')}"></div>
-          <div class="form-group"><label class="form-label">Address</label><input class="form-control" name="address" value="${esc(u.address||'')}"></div>
-          <div class="form-group"><label class="form-label">State</label><input class="form-control" name="state" value="${esc(u.state)}"></div>
-          <div class="form-group"><label class="form-label">City</label><input class="form-control" name="city" value="${esc(u.city)}"></div>
-        </div>
-        <button class="btn btn-primary" type="submit">Save Profile</button>
-      </form>
-    `;
-  }
-
-  return `
-    <div class="container dash-grid">
-      <aside class="sidebar">
-        ${tabs.map(([k, lbl]) => `<button class="side-btn ${dashTab===k?'active':''}" onclick="dashTab='${k}';render();">${lbl}</button>`).join('')}
-      </aside>
-      <div>${body}</div>
-    </div>
-  `;
-}
-
-function viewAdminDashboard() {
-  const u = currentUser();
-  if (!u || u.role === 'student') return viewHome();
-  const tabs = [
-    ['overview', 'Stats'], ['enrollments', 'Enrollments'], ['students', 'Students'], ['packages', 'Courses'],
-    ['live', 'Live Classes'], ['quizzes', 'Quizzes'], ['certs', 'Certificates'],
-    ['upgrades', 'Upgrades'], ['feedback', 'Feedback'], ['tickets', 'Tickets'], ['company', 'Company & Settings']
-  ];
-  let body = '';
-  if (adminTab === 'overview') {
-    body = `
-      <div class="grid grid-4">
-        <div class="stat-card"><div class="stat-val">${DB.users.filter(x=>x.role==='student').length}</div><div class="stat-lbl">Students</div></div>
-        <div class="stat-card"><div class="stat-val">${DB.enrollments.length}</div><div class="stat-lbl">Enrollments</div></div>
-        <div class="stat-card"><div class="stat-val">${DB.enrollmentRequests.length}</div><div class="stat-lbl">Payment Requests</div></div>
-        <div class="stat-card"><div class="stat-val">${DB.tickets.filter(t=>t.status!=='Resolved').length}</div><div class="stat-lbl">Open Tickets</div></div>
-      </div>
-    `;
-  } else if (adminTab === 'enrollments') {
-    body = `
-      <div class="card">
-        <h3>Enrollment & QR Payment Requests</h3>
-        <div class="table-wrap mt-2">
-          <table>
-            <thead><tr><th>Name</th><th>Email</th><th>Mobile</th><th>Age</th><th>Address</th><th>Package</th><th>Amount</th><th>Status</th></tr></thead>
-            <tbody>
-              ${(DB.enrollmentRequests||[]).map(r => `
-                <tr>
-                  <td>${esc(r.name)}</td>
-                  <td>${esc(r.email)}</td>
-                  <td>${esc(r.phone)}</td>
-                  <td>${esc(r.age)}</td>
-                  <td>${esc(r.address)}</td>
-                  <td>${esc(r.packageName)}</td>
-                  <td>₹${Number(r.amount).toLocaleString('en-IN')}</td>
-                  <td><span class="badge badge-warn">${esc(r.status)}</span></td>
-                </tr>
-              `).join('') || '<tr><td colspan="8">No enrollment requests yet.</td></tr>'}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    `;
-  } else if (adminTab === 'students') {
-    body = `<div class="card"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody>${DB.users.map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.role)}</td><td>${x.active?'Active':'Blocked'}</td><td><button class="btn btn-soft btn-sm" onclick="toggleUserActive('${x.id}')">Toggle</button></td></tr>`).join('')}</tbody></table></div></div>`;
-  } else if (adminTab === 'packages') {
-    body = `
-      <div class="card mb-3">
-        <h3>Edit Package Prices (All Packages: Lifetime Access)</h3>
-        ${DB.packages.map(p => `<div class="flex justify-between items-center gap-2 mt-2"><strong>${esc(p.name)}</strong><div class="flex gap-1"><input type="number" class="form-control" id="price_${p.id}" value="${p.price}" style="width:130px;"><button class="btn btn-primary btn-sm" onclick="savePkgPrice('${p.id}')">Save</button></div></div>`).join('')}
-      </div>
-    `;
-  } else if (adminTab === 'live') {
-    body = `
-      <form class="card mb-3" onsubmit="addLiveClass(event)">
-        <h3>Add Live Class</h3>
-        <div class="grid grid-2 mt-2">
-          <input class="form-control" name="title" placeholder="Class Title" required>
-          <input class="form-control" name="instructor" placeholder="Instructor" required>
-          <input class="form-control" name="datetime" placeholder="2026-12-29 19:00" required>
-          <input class="form-control" name="link" placeholder="https://meet.google.com/..." required>
-        </div>
-        <button class="btn btn-primary btn-sm mt-2" type="submit">Add Class</button>
-      </form>
-      <div class="card">${DB.liveClasses.map(lc=>`<div class="flex justify-between items-center py-1" style="border-bottom:1px solid var(--border);"><span><strong>${esc(lc.title)}</strong> (${esc(lc.datetime)})</span><button class="btn btn-danger btn-sm" onclick="deleteLiveClass('${lc.id}')">Delete</button></div>`).join('')}</div>
-    `;
-  } else if (adminTab === 'quizzes') {
-    body = `<div class="card"><h3>Quizzes (${DB.quizzes.length})</h3>${DB.quizzes.map(q=>`<div class="mt-2"><strong>${esc(q.title)}</strong> — ${q.questions.length} questions</div>`).join('')}</div>`;
-  } else if (adminTab === 'certs') {
-    body = `<div class="card"><div class="table-wrap"><table><thead><tr><th>Cert ID</th><th>Student</th><th>Course</th><th>Status</th><th>Action</th></tr></thead><tbody>${DB.certificates.map(c=>`<tr><td>${esc(c.id)}</td><td>${esc(c.studentName)}</td><td>${esc(c.courseName)}</td><td>${c.valid?'Valid':'Revoked'}</td><td><button class="btn btn-soft btn-sm" onclick="toggleCert('${c.id}')">Toggle</button></td></tr>`).join('')}</tbody></table></div></div>`;
-  } else if (adminTab === 'upgrades') {
-    body = `<div class="card"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Student</th><th>Target</th><th>Status</th><th>Action</th></tr></thead><tbody>${DB.upgrades.map(g=>`<tr><td>${esc(g.id)}</td><td>${esc(g.userId)}</td><td>${esc(g.targetPkg)}</td><td>${esc(g.status)}</td><td><button class="btn btn-primary btn-sm" onclick="setUpgradeStatus('${g.id}','approved')">Approve</button> <button class="btn btn-danger btn-sm" onclick="setUpgradeStatus('${g.id}','rejected')">Reject</button></td></tr>`).join('')}</tbody></table></div></div>`;
-  } else if (adminTab === 'feedback') {
-    body = `<div class="card">${DB.feedbacks.map(f=>`<div class="flex justify-between items-center mt-2"><div><strong>${esc(f.name)}</strong>: "${esc(f.comment)}" (${f.approved?'Approved':'Pending'})</div><button class="btn btn-primary btn-sm" onclick="approveFeedback('${f.id}')">Approve</button></div>`).join('')}</div>`;
-  } else if (adminTab === 'tickets') {
-    body = `<div class="card">${DB.tickets.map(t=>`<div class="mt-2" style="border-bottom:1px solid var(--border);padding-bottom:0.75rem;"><strong>${esc(t.subject)}</strong> (${esc(t.status)})<div class="flex gap-1 mt-1"><input class="form-control" id="rep_${t.id}" value="${esc(t.reply||'')}" placeholder="Write reply..."><button class="btn btn-primary btn-sm" onclick="replyTicket('${t.id}')">Resolve</button></div></div>`).join('')}</div>`;
-  } else if (adminTab === 'company') {
-    body = `
-      <form class="card" onsubmit="saveCompany(event)">
-        <h3>Company Profile & Settings</h3>
-        <div class="form-group mt-2"><label class="form-label">Tagline</label><input class="form-control" name="tagline" value="${esc(DB.company.tagline)}"></div>
-        <div class="form-group"><label class="form-label">Intro</label><textarea class="form-control" name="intro">${esc(DB.company.intro)}</textarea></div>
-        <div class="grid grid-2">
-          <div class="form-group"><label class="form-label">Email</label><input class="form-control" name="email" value="${esc(DB.company.email)}"></div>
-          <div class="form-group"><label class="form-label">Phone</label><input class="form-control" name="phone" value="${esc(DB.company.phone)}"></div>
-        </div>
-        <button class="btn btn-primary" type="submit">Save Settings</button>
-      </form>
-    `;
-  }
-  return `
-    <div class="container dash-grid">
-      <aside class="sidebar">
-        <div class="badge mb-2">Role: ${esc(u.role)}</div>
-        ${tabs.map(([k, lbl]) => `<button class="side-btn ${adminTab===k?'active':''}" onclick="adminTab='${k}';render();">${lbl}</button>`).join('')}
-      </aside>
-      <div>${body}</div>
-    </div>
-  `;
-}
-
-function openAuthModal() {
-  document.getElementById('modalRoot').innerHTML = `
-    <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
-      <div class="modal">
-        <button class="modal-close" onclick="closeModal()">&times;</button>
-        <h2>Student Login</h2>
-        <p style="color:var(--muted);font-size:0.88rem;">Login credentials are provided after payment verification.</p>
-        <form class="mt-2" onsubmit="handleLogin(event)">
-          <div class="form-group"><label class="form-label">Email or Student ID</label><input class="form-control" name="identifier" required></div>
-          <div class="form-group"><label class="form-label">Password</label><input type="password" class="form-control" name="password" required></div>
-          <label class="flex items-center gap-1 mb-2" style="font-size:0.88rem;"><input type="checkbox" name="remember"> Remember Me</label>
-          <button class="btn btn-primary w-full" type="submit">Login</button>
-          <div class="mt-2" style="font-size:0.8rem;color:var(--muted);">
-            Demo: Student <code>student@dsevora.com</code> / <code>password123</code> • Admin <code>admin@dsevora.com</code> / <code>admin123</code>
-          </div>
-        </form>
-      </div>
-    </div>
-  `;
-}
-
-async function handleLogin(e) {
-  e.preventDefault();
-  const fd = new FormData(e.target);
-  const ident = fd.get('identifier').trim().toLowerCase();
-  const hash = await sha256(fd.get('password'));
-  const u = DB.users.find(x => (x.email.toLowerCase() === ident || x.id.toLowerCase() === ident) && x.passwordHash === hash);
-  if (!u) return toast('Invalid credentials.', 'error');
-  if (!u.active) return toast('Account is disabled.', 'error');
-  session = { userId: u.id, role: u.role };
-  sessionStorage.setItem('dsevora_sess', JSON.stringify(session));
-  if (fd.get('remember')) localStorage.setItem('dsevora_sess_rem', JSON.stringify(session));
-  closeModal();
-  toast(`Welcome back, ${u.name}!`);
-  navigate(u.role === 'student' ? 'dashboard' : 'admin');
-}
-
-function logout() {
-  session = null;
-  sessionStorage.removeItem('dsevora_sess');
-  localStorage.removeItem('dsevora_sess_rem');
-  toast('Logged out.');
-  navigate('home');
-}
-
-function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
-
-function openEnrollModal(pkgId) {
-  const pkg = DB.packages.find(p => p.id === pkgId);
-  const u = currentUser();
-  document.getElementById('modalRoot').innerHTML = `
-    <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
-      <div class="modal">
-        <button class="modal-close" onclick="closeModal()">&times;</button>
-        <span class="badge">${esc(pkg.name)} • ₹${Number(pkg.price).toLocaleString('en-IN')} • Lifetime Access</span>
-        <h2 class="mt-1">Enroll Now</h2>
-        <p style="color:var(--muted);font-size:0.88rem;">Fill in your details and scan the QR code below to complete payment. After payment, your login will be enabled.</p>
-        <form class="mt-2" onsubmit="submitEnrollRequest(event, '${pkg.id}')">
-          <div class="grid grid-2">
-            <div class="form-group"><label class="form-label">Name *</label><input class="form-control" name="name" value="${esc(u?.name||'')}" required></div>
-            <div class="form-group"><label class="form-label">Email ID *</label><input type="email" class="form-control" name="email" value="${esc(u?.email||'')}" required></div>
-            <div class="form-group"><label class="form-label">Age *</label><input type="number" min="5" max="120" class="form-control" name="age" value="${esc(u?.age||'')}" required></div>
-            <div class="form-group"><label class="form-label">Mobile Number *</label><input type="tel" class="form-control" name="phone" value="${esc(u?.phone||'')}" required></div>
-          </div>
-          <div class="form-group"><label class="form-label">Address *</label><textarea class="form-control" name="address" style="min-height:66px;" required>${esc(u?.address||'')}</textarea></div>
-          <div class="card mb-2" style="background:var(--primary-tint);text-align:center;">
-            <strong>Payment QR Code</strong>
-            <div class="qr-placeholder" id="paymentQrSlot">
-              ${PAYMENT_QR_IMAGE_URL
-                ? `<img src="${esc(PAYMENT_QR_IMAGE_URL)}" alt="Payment QR Code">`
-                : `<span>QR Code Slot Empty</span><span style="font-size:0.78rem;margin-top:0.25rem;">Set <code>PAYMENT_QR_IMAGE_URL</code> later</span>`}
-            </div>
-          </div>
-          <button class="btn btn-primary w-full" type="submit">I Have Paid — Submit Enrollment</button>
-        </form>
-      </div>
-    </div>
-  `;
-}
-
-function submitEnrollRequest(e, pkgId) {
-  e.preventDefault();
-  const pkg = DB.packages.find(p => p.id === pkgId);
-  const fd = new FormData(e.target);
-  const req = {
-    id: 'ENRREQ' + Date.now(),
-    packageId: pkg.id,
-    packageName: pkg.name,
-    amount: pkg.price,
-    name: fd.get('name').trim(),
-    email: fd.get('email').trim(),
-    age: Number(fd.get('age')),
-    address: fd.get('address').trim(),
-    phone: fd.get('phone').trim(),
-    status: 'Payment Pending Verification',
-    date: new Date().toISOString().slice(0,10)
-  };
-  DB.enrollmentRequests.unshift(req);
-  DB.payments.unshift({
-    id: 'PAY' + Date.now(),
-    userId: currentUser()?.id || 'PENDING',
-    packageId: pkg.id,
-    amount: pkg.price,
-    method: 'QR Payment (Pending)',
-    status: 'Pending',
-    date: req.date
-  });
-  saveDB();
-  closeModal();
-  toast('Enrollment details saved! Please use Student Login after payment confirmation.');
-}
-
-function openPackageDetails(pkgId) {
-  const pkg = DB.packages.find(p => p.id === pkgId);
-  document.getElementById('modalRoot').innerHTML = `
-    <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
-      <div class="modal">
-        <button class="modal-close" onclick="closeModal()">&times;</button>
-        <span class="badge">Lifetime Access</span>
-        <h2 class="mt-1">${esc(pkg.name)} — ₹${pkg.price}</h2>
-        <p style="color:var(--muted);">${esc(pkg.description)}</p>
-        <h4 class="mt-3 mb-1">Modules & Lessons</h4>
-        ${pkg.modules.map(m => `<div class="card mb-2"><strong>${esc(m.title)}</strong><ul style="padding-left:1.2rem;margin-top:0.35rem;">${m.lessons.map(l=>`<li>${esc(l.title)} (${esc(l.dur)})</li>`).join('')}</ul></div>`).join('')}
-        <button class="btn btn-primary w-full" onclick="closeModal();openEnrollModal('${pkg.id}')">Enroll Now</button>
-      </div>
-    </div>
-  `;
-}
-
-function openCoursePlayer(pkgId) {
-  const u = currentUser();
-  if (!u) return openAuthModal('login');
-  const enr = DB.enrollments.find(e => e.userId === u.id && e.packageId === pkgId);
-  if (!enr) return toast('Enroll first to access protected lessons.', 'warn');
-  const pkg = DB.packages.find(p => p.id === pkgId);
-  activeCourseId = pkgId;
-  const allLessons = pkg.modules.flatMap(m => m.lessons);
-  if (!activeLessonId || !allLessons.some(l => l.id === activeLessonId)) activeLessonId = allLessons[0]?.id;
-  const lesson = allLessons.find(l => l.id === activeLessonId) || allLessons[0];
-  const idx = allLessons.findIndex(l => l.id === lesson.id);
-  const done = enr.completedLessons.includes(lesson.id);
-  const pct = Math.min(100, Math.round((enr.completedLessons.length / (allLessons.length || 1)) * 100));
-
-  document.getElementById('modalRoot').innerHTML = `
-    <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
-      <div class="modal" style="max-width:780px;">
-        <button class="modal-close" onclick="closeModal()">&times;</button>
-        <span class="badge">${esc(pkg.name)} • Lifetime Access • ${pct}%</span>
-        <h2 class="mt-1">${esc(lesson.title)}</h2>
-        <div class="progress-track mt-1 mb-2"><div class="progress-fill" style="width:${pct}%"></div></div>
-        <div class="card mb-2" style="background:var(--primary-tint);">
-          <strong>Video Lesson Preview (${esc(lesson.dur)})</strong>
-          <p class="mt-1" style="color:var(--muted);">${esc(lesson.notes)}</p>
-        </div>
-        <div class="flex flex-wrap justify-between gap-1 mb-3">
-          <button class="btn btn-outline btn-sm" ${idx<=0?'disabled':''} onclick="activeLessonId='${allLessons[Math.max(0,idx-1)].id}';openCoursePlayer('${pkgId}')">Previous</button>
-          <button class="btn btn-primary btn-sm" onclick="toggleLessonDone('${pkgId}','${lesson.id}')">${done?'Completed ✓':'Mark Complete'}</button>
-          <button class="btn btn-outline btn-sm" ${idx>=allLessons.length-1?'disabled':''} onclick="activeLessonId='${allLessons[Math.min(allLessons.length-1,idx+1)].id}';openCoursePlayer('${pkgId}')">Next</button>
-        </div>
-        <h4>Syllabus</h4>
-        <div class="flex flex-col gap-1 mt-1">
-          ${allLessons.map(l => `<button class="side-btn ${l.id===lesson.id?'active':''}" onclick="activeLessonId='${l.id}';openCoursePlayer('${pkgId}')">${enr.completedLessons.includes(l.id)?'✓':'○'} ${esc(l.title)}</button>`).join('')}
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function toggleLessonDone(pkgId, lessonId) {
-  const u = currentUser();
-  const enr = DB.enrollments.find(e => e.userId === u.id && e.packageId === pkgId);
-  if (!enr) return;
-  const i = enr.completedLessons.indexOf(lessonId);
-  if (i >= 0) enr.completedLessons.splice(i, 1);
-  else enr.completedLessons.push(lessonId);
-  saveDB();
-  openCoursePlayer(pkgId);
-  render();
-}
-
-function openQuizModal(quizId) {
-  const qz = DB.quizzes.find(q => q.id === quizId);
-  if (!qz) return;
-  clearInterval(quizTimer);
-  let left = qz.durationSec;
-  document.getElementById('modalRoot').innerHTML = `
-    <div class="modal-backdrop" onclick="if(event.target===this){clearInterval(quizTimer);closeModal();}">
-      <div class="modal">
-        <button class="modal-close" onclick="clearInterval(quizTimer);closeModal()">&times;</button>
-        <div class="flex justify-between items-center"><h2>${esc(qz.title)}</h2><span class="badge badge-warn" id="qTimer">${left}s</span></div>
-        <form id="quizForm" class="mt-2" onsubmit="submitQuiz(event,'${qz.id}')">
-          ${qz.questions.map((q, i) => `
-            <div class="card mb-2">
-              <strong>Q${i+1}. ${esc(q.q)}</strong>
-              ${q.options.map(opt => `<label class="flex items-center gap-1 mt-1" style="font-size:0.9rem;"><input type="radio" name="q${i}" value="${esc(opt)}" required> ${esc(opt)}</label>`).join('')}
-            </div>
-          `).join('')}
-          <button class="btn btn-primary w-full" type="submit">Submit Quiz</button>
-        </form>
-      </div>
-    </div>
-  `;
-  quizTimer = setInterval(() => {
-    left--;
-    const t = document.getElementById('qTimer');
-    if (t) t.textContent = left + 's';
-    if (left <= 0) { clearInterval(quizTimer); document.getElementById('quizForm')?.requestSubmit(); }
-  }, 1000);
-}
-
-function submitQuiz(e, quizId) {
-  e.preventDefault();
-  clearInterval(quizTimer);
-  const qz = DB.quizzes.find(q => q.id === quizId);
-  const fd = new FormData(e.target);
-  let correct = 0;
-  qz.questions.forEach((q, i) => { if (fd.get('q'+i) === q.ans) correct++; });
-  const total = qz.questions.length * qz.marksPerQ;
-  const score = correct * qz.marksPerQ;
-  const pct = Math.round((score / (total || 1)) * 100);
-  const u = currentUser();
-  if (u) DB.quizResults.unshift({ id: 'QR'+Date.now(), userId: u.id, quizId, score, total, pct, date: new Date().toISOString().slice(0,10) });
-  saveDB();
-  closeModal();
-  toast(`Quiz complete: ${score}/${total} (${pct}%)`);
-  render();
-}
-
-function claimCertificate(pkgId) {
-  const u = currentUser();
-  const pkg = DB.packages.find(p => p.id === pkgId);
-  const existing = DB.certificates.find(c => c.userId === u.id && c.courseName === pkg.name);
-  if (existing) return openCertModal(existing.id);
-  const cert = {
-    id: 'CERT-DSE-2026-' + Math.floor(1000 + Math.random() * 9000),
-    userId: u.id, studentName: u.name, courseName: pkg.name,
-    issueDate: new Date().toISOString().slice(0,10), instructor: pkg.instructor, valid: true
-  };
-  DB.certificates.push(cert);
-  saveDB();
-  toast('Certificate generated!');
-  render();
-  openCertModal(cert.id);
-}
-
-function openCertModal(certId) {
-  const cert = DB.certificates.find(c => c.id === certId);
-  if (!cert) return;
-  document.getElementById('modalRoot').innerHTML = `
-    <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
-      <div class="modal">
-        <button class="modal-close" onclick="closeModal()">&times;</button>
-        <div class="cert-box">
-          <img src="https://i.ibb.co/8nVjf7G2/file-00000000a9e89211a6653e4521518afa.png" alt="DSEVORA Logo" style="width:54px;height:54px;border-radius:12px;object-fit:cover;margin-bottom:0.5rem;">
-          <div class="badge">DSEVORA CERTIFICATE OF COMPLETION</div>
-          <h2 class="mt-2">${esc(cert.studentName)}</h2>
-          <p style="color:var(--muted);">has successfully completed</p>
-          <h3 class="mt-1" style="color:var(--primary-dark);">${esc(cert.courseName)}</h3>
-          <div class="flex justify-between items-center mt-3" style="font-size:0.84rem;color:var(--muted);">
-            <div>ID: <strong>${esc(cert.id)}</strong><br>Date: ${esc(cert.issueDate)}<br>Authorized: ${esc(cert.instructor)}</div>
-            <div>${qrSvg(cert.id)}</div>
-          </div>
-        </div>
-        <button class="btn btn-primary w-full mt-2 no-print" onclick="window.print()">Print / Save PDF</button>
-      </div>
-    </div>
-  `;
-}
-
-function openFeedbackModal() {
-  document.getElementById('modalRoot').innerHTML = `
-    <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
-      <div class="modal">
-        <button class="modal-close" onclick="closeModal()">&times;</button>
-        <h2>Submit Feedback</h2>
-        <form class="mt-2" onsubmit="submitFeedback(event)">
-          <div class="form-group"><label class="form-label">Name</label><input class="form-control" name="name" value="${esc(currentUser()?.name||'')}" required></div>
-          <div class="form-group"><label class="form-label">Course</label><select class="form-control" name="course">${DB.packages.map(p=>`<option>${esc(p.name)}</option>`).join('')}</select></div>
-          <div class="form-group"><label class="form-label">Rating (1-5)</label><select class="form-control" name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
-          <div class="form-group"><label class="form-label">Feedback</label><textarea class="form-control" name="comment" required></textarea></div>
-          <button class="btn btn-primary w-full" type="submit">Submit for Admin Approval</button>
-        </form>
-      </div>
-    </div>
-  `;
-}
-
-function submitFeedback(e) {
-  e.preventDefault();
-  const fd = new FormData(e.target);
-  DB.feedbacks.unshift({ id: 'FB'+Date.now(), name: fd.get('name'), course: fd.get('course'), rating: Number(fd.get('rating')), comment: fd.get('comment'), suggestion: '', approved: false });
-  saveDB();
-  closeModal();
-  toast('Submitted! Appears after admin approval.');
-}
-
-function requestUpgrade(e) {
-  e.preventDefault();
-  const u = currentUser();
-  const targetPkg = new FormData(e.target).get('targetPkg');
-  DB.upgrades.unshift({ id: 'UPG'+Date.now(), userId: u.id, currentPkg: 'current', targetPkg, status: 'pending', date: new Date().toISOString().slice(0,10) });
-  saveDB();
-  toast('Upgrade request sent.');
-  render();
-}
-
-function updateProfile(e) {
-  e.preventDefault();
-  const u = currentUser();
-  const fd = new FormData(e.target);
-  u.name = fd.get('name'); u.phone = fd.get('phone'); u.age = fd.get('age'); u.address = fd.get('address'); u.state = fd.get('state'); u.city = fd.get('city');
-  saveDB();
-  toast('Profile updated.');
-  render();
-}
-
-function copyText(t) { navigator.clipboard?.writeText(t); toast('Copied to clipboard.'); }
-function toggleUserActive(id) { const x = DB.users.find(u=>u.id===id); if (x) x.active = !x.active; saveDB(); render(); }
-function savePkgPrice(id) { const p = DB.packages.find(x=>x.id===id); p.price = Number(document.getElementById('price_'+id).value)||p.price; saveDB(); toast('Price updated.'); }
-function addLiveClass(e) { e.preventDefault(); const fd = new FormData(e.target); DB.liveClasses.unshift({ id:'LC'+Date.now(), title:fd.get('title'), instructor:fd.get('instructor'), datetime:fd.get('datetime'), desc:'Scheduled live session.', link:fd.get('link'), recording:'#' }); saveDB(); render(); }
-function deleteLiveClass(id) { DB.liveClasses = DB.liveClasses.filter(x=>x.id!==id); saveDB(); render(); }
-function toggleCert(id) { const c = DB.certificates.find(x=>x.id===id); if (c) c.valid = !c.valid; saveDB(); render(); }
-function setUpgradeStatus(id, st) { const g = DB.upgrades.find(x=>x.id===id); if (g) g.status = st; saveDB(); render(); }
-function approveFeedback(id) { const f = DB.feedbacks.find(x=>x.id===id); if (f) f.approved = true; saveDB(); render(); }
-function replyTicket(id) { const t = DB.tickets.find(x=>x.id===id); if (t) { t.reply = document.getElementById('rep_'+id).value; t.status = 'Resolved'; } saveDB(); render(); }
-function saveCompany(e) { e.preventDefault(); const fd = new FormData(e.target); DB.company.tagline = fd.get('tagline'); DB.company.intro = fd.get('intro'); DB.company.email = fd.get('email'); DB.company.phone = fd.get('phone'); saveDB(); toast('Saved.'); render(); }
-
-(async function () {
-  await initDB();
-  render();
-})();
-</script>
 </body>
 </html>
 
