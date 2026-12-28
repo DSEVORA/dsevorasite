@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DSEVORA Cloud Storage - 2 TB Pool (900 GB Free)</title>
+  <title>DSEVORA Cloud Storage - 2 TB Pool (845 GB Free)</title>
   <style>
     * {
       margin: 0;
@@ -102,7 +102,7 @@
     }
 
     .progress-bar-fill {
-      width: 56%;
+      width: 57.75%;
       height: 100%;
       background: linear-gradient(90deg, #38bdf8, #22c55e);
       border-radius: 10px;
@@ -243,7 +243,7 @@
 
   <header>
     <div class="logo">DSEVORA</div>
-    <div class="status-badge">● 900 GB Free Left</div>
+    <div class="status-badge">● 845 GB Free Left</div>
   </header>
 
   <main class="container">
@@ -253,15 +253,15 @@
       <div class="storage-sub">DSEVORA Pro Cloud Storage Pool</div>
 
       <div class="alert-box">
-        Active: <strong>900 GB</strong> free remaining out of 2 TB total capacity.
+        Active: <strong>845 GB</strong> free remaining out of 2 TB total capacity.
       </div>
 
       <div class="progress-bar-bg">
         <div class="progress-bar-fill"></div>
       </div>
       <div class="progress-text">
-        <span>Used: 2 TB minus 900 GB</span>
-        <span>Free: 900 GB</span>
+        <span>Used: 1,155 GB (2 TB pool)</span>
+        <span>Free: 845 GB</span>
       </div>
 
       <div class="details-grid">
@@ -275,7 +275,7 @@
         </div>
         <div class="detail-box">
           <div class="detail-label">Free Space</div>
-          <div class="detail-value" style="color: #4ade80;">900 GB</div>
+          <div class="detail-value" style="color: #4ade80;">845 GB</div>
         </div>
         <div class="detail-box">
           <div class="detail-label">Cloud Zone</div>
@@ -307,15 +307,15 @@
         </div>
         <div class="summary-row">
           <span>Available Space</span>
-          <strong style="color: #4ade80;">900 GB Free</strong>
+          <strong style="color: #4ade80;">845 GB Free</strong>
         </div>
       </div>
 
-      <button id="buyBtn" class="btn" onclick="activateAddon()">2 TB Pool Active (900 GB Free)</button>
+      <button id="buyBtn" class="btn" onclick="activateAddon()">2 TB Pool Active (845 GB Free)</button>
 
       <div id="receiptBox" class="receipt-box">
         <strong>Active: 2 TB Pool</strong><br>
-        900 GB free remaining as of 27 December 2026.
+        845 GB free remaining as of 27 December 2026.
       </div>
     </section>
   </main>
@@ -328,7 +328,7 @@
     function activateAddon() {
       const btn = document.getElementById("buyBtn");
       const receipt = document.getElementById("receiptBox");
-      btn.textContent = "2 TB Pool Active (900 GB Free)";
+      btn.textContent = "2 TB Pool Active (845 GB Free)";
       receipt.style.display = "block";
     }
   </script>
